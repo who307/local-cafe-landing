@@ -3,7 +3,13 @@
 AI(Claude Code)가 만든 초안을 사람이 어떻게 확인하고 고쳤는지 남기는 기록입니다.
 "누가 찾았는지"를 칸으로 나눠, AI 스스로 찾은 것과 제가 검수해 찾은 것을 섞지 않습니다.
 
-## 0. 초안 범위 (2026-12-23, Claude Code)
+## 0. 초안 범위 (2026-12-23)
+
+- AI 도구: **Claude Code** / 모델: **Claude Opus 5.5** (`claude-opus-5-5`). 초안 작성, 수정, 점검 스크립트 작성에 사용
+- 점검·측정 도구: Playwright 1.66 + Chrome, Lighthouse 12.8 (모바일), fonttools 4.69
+- 배포: https://local-cafe-landing.vercel.app (Vercel)
+
+초안에 들어간 것:
 
 - 랜딩페이지: 히어로 · 메뉴 6종 · 단골 등록 폼 · 오시는 길/영업시간
 - 사장님 화면: 단골 목록(번호 가림) · 스탬프 적립(10개 → 쿠폰 자동 전환) · 쿠폰 사용 · 삭제
@@ -58,6 +64,17 @@ AI(Claude Code)가 만든 초안을 사람이 어떻게 확인하고 고쳤는�
 - 초안 측정: 2026-12-23, Claude Code가 Lighthouse CLI 12(모바일, headless)로 `npm run preview` 빌드본을 측정. 브라우저 DevTools 측정은 실패해 CLI로 대신함. 실패 원인: 일반 창(확장 프로그램 켜진 상태)에서 실행 — 시크릿 창에서 재야 함
 - 개발 서버(`npm run dev`)에서 처음 잰 점수 65는 압축 전 코드 기준이라 비교에서 뺌
 - 감점 항목: 색 대비 부족(`.eyebrow` 3.27:1, `.badge` 2.9:1, 기준 4.5:1), robots.txt 없음(서버가 index.html을 돌려줘 38개 오류)
+
+### 배포본 측정 (2026-12-23, https://local-cafe-landing.vercel.app)
+
+| 항목 | 점수 |
+|---|---|
+| Performance | 99 (FCP 1.4s, LCP 1.8s, CLS 0) |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+- Claude Code가 Lighthouse 12.8 CLI(모바일)로 측정, `scripts/check.mjs` 41/41 통과 (배포 주소 기준)
 
 ## 4. 다음에 다시 쓸 것
 

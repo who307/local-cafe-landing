@@ -2,6 +2,8 @@
 
 > 포트폴리오용 **가상 매장**입니다. 실제 매장·서비스와 관계없습니다.
 
+**배포:** https://local-cafe-landing.vercel.app (Vercel, `main` 푸시 시 자동 배포)
+
 동네 매장 홈페이지에 흔히 필요한 두 가지를 한 화면에 담았습니다.
 
 1. **손님 화면**: 메뉴, 영업시간, 단골 등록(개인정보 필수 동의 / 문자 수신 선택 동의 분리)
@@ -29,7 +31,15 @@ node scripts/check.mjs http://localhost:4173/   # 41개 항목 (Chrome 필요)
 
 ## AI 사용과 검수
 
-초안은 Claude Code로 만들었고, 확인한 방법·발견한 문제·수정 전후를 [VERIFY.md](./VERIFY.md)에 남겼습니다.
+| 구분 | 도구 | 쓴 곳 |
+|---|---|---|
+| AI 코딩 도구 | **Claude Code** | 초안 작성, 수정, 점검 스크립트 작성 |
+| AI 모델 | **Claude Opus 5.5** (`claude-opus-5-5`) | Claude Code에서 사용한 모델 |
+| 점검 | Playwright 1.66 (`scripts/check.mjs`) | 화면 폭·등록·스탬프·키보드 등 41개 항목 |
+| 측정 | Lighthouse 12.8 (모바일) | 성능·접근성·권장사항·SEO 전후 비교 |
+| 폰트 서브셋 | fonttools 4.69 (`scripts/subset-font.py`) | 페이지 글자만 담은 폰트 생성 |
+
+AI가 만든 초안을 어떻게 확인했고 무엇을 고쳤는지는 [VERIFY.md](./VERIFY.md)에 "찾은 주체"(본인 / AI 점검)를 나눠 남겼습니다.
 
 ## 라이선스
 
