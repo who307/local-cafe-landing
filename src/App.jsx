@@ -25,6 +25,8 @@ export default function App() {
   const updateRegular = (id, patch) =>
     setRegulars((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
   const removeRegular = (id) => setRegulars((prev) => prev.filter((r) => r.id !== id));
+  const restoreRegular = (regular, index) =>
+    setRegulars((prev) => [...prev.slice(0, index), regular, ...prev.slice(index)]);
 
   return (
     <>
@@ -39,7 +41,7 @@ export default function App() {
             <Visit />
           </>
         ) : (
-          <OwnerPanel regulars={regulars} onUpdate={updateRegular} onRemove={removeRegular} />
+          <OwnerPanel regulars={regulars} onUpdate={updateRegular} onRemove={removeRegular} onRestore={restoreRegular} />
         )}
       </main>
       <footer className="footer">

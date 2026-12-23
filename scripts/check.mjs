@@ -42,6 +42,8 @@ for (const w of [1280, 768, 375]) {
     return h.top >= document.querySelector('.header').getBoundingClientRect().bottom;
   });
   log('2', `${w}px 사장님 화면 전환 시 제목이 헤더에 가려지지 않음`, titleVisible);
+  const tableScroll = await page.evaluate(() => { const t = document.querySelector('.table-wrap'); return t.scrollWidth > t.clientWidth + 1; });
+  if (w === 375) log('2', '375px 사장님 표가 카드형(가로 스크롤 없음)', !tableScroll);
   const o = await overflow();
   await page.screenshot({ path: `${OUT}/owner-${w}.png`, fullPage: true });
   log('2', `${w}px 가로 넘침 없음 (손님/사장님)`, !g.scroll && !o.scroll, [g.wide.join(','), o.wide.join(',')].filter(Boolean).join(' / '));
@@ -93,9 +95,19 @@ for (const w of [1280, 768, 375]) {
   const after = await page.locator('tbody tr', { hasText: '이손님' }).textContent().catch(() => '');
   log('5', '새로고침 후 단골·스탬프 유지', after.includes('1/10'), after.replace(/\s+/g, ' '));
 
-  // 삭제
-  await page.locator('tbody tr', { hasText: '이손님' }).getByRole('button', { name: '삭제' }).click();
-  log('4', '삭제 동작 (확인 창 없이 바로 삭제됨)', (await page.locator('tbody tr', { hasText: '이손님' }).count()) === 0);
+  // 삭제 → 되돌리기
+  const target = () => page.locator('tbody tr', { hasText: '이손님' });
+  const before = await target().textContent();
+  await target().getByRole('button', { name: '삭제' }).click();
+  log('4', '삭제 → 목록에서 빠짐', (await target().count()) === 0);
+  const toast = await page.locator('.toast').textContent().catch(() => '');
+  const focusUndo = await page.evaluate(() => document.activeElement?.textContent);
+  log('4', '삭제 알림 + 되돌리기 버튼에 포커스', toast.includes('이손님님을 삭제') && focusUndo === '되돌리기', `포커스: ${focusUndo}`);
+  await page.getByRole('button', { name: '되돌리기' }).click();
+  log('4', '되돌리기 → 스탬프·쿠폰까지 그대로 복구', (await target().count()) === 1 && (await target().textContent()) === before);
+  log('4', '되돌린 뒤 포커스가 복구된 행으로', await page.evaluate(() => !!document.activeElement?.closest('tr')?.textContent.includes('이손님')));
+  await page.reload(); await toOwner(page);
+  log('5', '되돌린 단골이 새로고침 후에도 유지', (await target().count()) === 1);
   await ctx.close();
 }
 
