@@ -1,3 +1,12 @@
+/* 페이지 글자만 담은 서브셋(scripts/subset-font.py로 생성). 없는 글자는 다음 폰트(Pretendard 다이내믹 서브셋)가 맡는다 */
+@font-face {
+  font-family: 'Pretendard Page';
+  src: url('./fonts/pretendard-page.woff2') format('woff2-variations');
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #fbf7f2;
   --tint: #f3e9dc;
@@ -9,7 +18,7 @@
   --line: #e4d6c6;
   --danger: #a23b2a;
   --radius: 14px;
-  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font-family: 'Pretendard Page', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   color: var(--ink);
   background: var(--bg);
   line-height: 1.6;
@@ -17,6 +26,7 @@
 }
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: 64px; }
 body { margin: 0; }
 h1, h2, h3, p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -35,8 +45,11 @@ img { max-width: 100%; }
 .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; text-decoration: none; }
 .logo__mark { width: 22px; height: 22px; border-radius: 6px; background: var(--brand); box-shadow: inset 0 -8px 0 var(--accent); }
 .nav { display: flex; gap: 20px; }
-.nav a { text-decoration: none; color: var(--muted); font-weight: 600; }
+.nav a { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--muted); font-weight: 500; }
+/* 굵기가 바뀌어도 글자 폭만큼 메뉴가 밀리지 않게 굵은 글자 폭을 미리 잡아 둔다 */
+.nav a::after { content: attr(data-label); height: 0; visibility: hidden; overflow: hidden; font-weight: 800; }
 .nav a:hover { color: var(--ink); }
+.nav a[aria-current='location'] { color: var(--ink); font-weight: 800; }
 .view-toggle { margin-left: auto; display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: #fff; }
 .view-toggle button { border: 0; background: none; padding: 6px 14px; border-radius: 999px; font: inherit; font-size: 0.9rem; cursor: pointer; color: var(--muted); }
 .view-toggle button[aria-pressed='true'] { background: var(--brand); color: #fff; }

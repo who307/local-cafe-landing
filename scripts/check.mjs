@@ -140,6 +140,43 @@ for (const w of [1280, 768, 375]) {
   await ctx.close();
 }
 
+// 7. 상단 메뉴 현재 위치 굵게 + 폰트
+{
+  const { ctx, page } = await freshPage(1280, 800);
+  await page.evaluate(() => document.fonts.ready);
+  const fontOk = await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Pretendard Page') && f.status === 'loaded'));
+  log('7', 'Pretendard 페이지 서브셋 로드', fontOk);
+  const fontReqs = [];
+  page.on('requestfinished', (r) => r.resourceType() === 'font' && fontReqs.push(r.url().split('/').pop()));
+  // 페이지 서브셋에 없는 글자 → 다이내믹 서브셋 조각만 추가로 받아야 함
+  await page.fill('#name', '뷁햏');
+  await page.waitForTimeout(800);
+  const fallback = await page.evaluate(() => document.fonts.check('16px "Pretendard Variable"', '뷁'));
+  log('7', '페이지에 없는 글자(뷁햏) 입력 → Pretendard 조각 추가 로드', fallback && fontReqs.some((u) => u.startsWith('PretendardVariable.subset')), fontReqs.join(', '));
+  await page.fill('#name', '');
+  await page.evaluate(() => window.scrollTo(0, 0)); await page.waitForTimeout(200);
+  const state = () => page.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => `${a.textContent}:${a.getAttribute('aria-current') ? 'ON' : '-'}:${getComputedStyle(a).fontWeight}`).join(' | '));
+  const widths = () => page.evaluate(() => [...document.querySelectorAll('.nav a')].map((a) => Math.round(a.getBoundingClientRect().width)).join(','));
+  log('7', '맨 위(히어로)에서는 굵은 메뉴 없음', !(await state()).includes('ON'), await state());
+  const w0 = await widths();
+  for (const [id, label] of [['menu', '메뉴'], ['join', '단골 등록'], ['visit', '오시는 길']]) {
+    await page.getByRole('navigation').getByRole('link', { name: label }).click();
+    await page.waitForTimeout(300);
+    const st = await state();
+    const onlyThis = st.split(' | ').filter((x) => x.includes(':ON:')).map((x) => x.split(':')[0]);
+    log('7', `"${label}" 클릭 → 그 메뉴만 굵게(800)`, onlyThis.length === 1 && onlyThis[0] === label && st.includes(`${label}:ON:800`), st);
+    const top = await page.evaluate((i) => document.getElementById(i).getBoundingClientRect().top, id);
+    log('7', `"${label}" 섹션이 헤더에 가리지 않음`, top >= 60, `top ${Math.round(top)}px`);
+  }
+  log('7', '굵기가 바뀌어도 메뉴 폭 그대로', (await widths()) === w0, `${w0} → ${await widths()}`);
+  await page.mouse.wheel(0, -100000); await page.waitForTimeout(300);
+  log('7', '다시 맨 위로 올리면 굵게 해제', !(await state()).includes('ON'));
+  await page.screenshot({ path: `${OUT}/nav-top.png`, clip: { x: 0, y: 0, width: 1280, height: 64 } });
+  await page.getByRole('navigation').getByRole('link', { name: '단골 등록' }).click(); await page.waitForTimeout(300);
+  await page.screenshot({ path: `${OUT}/nav-join.png`, clip: { x: 0, y: 0, width: 1280, height: 64 } });
+  await ctx.close();
+}
+
 log('-', '콘솔 오류 없음', consoleErrors.length === 0, consoleErrors.slice(0, 3).join(' | '));
 await browser.close();
 const fail = results.filter((r) => !r.ok).length;
