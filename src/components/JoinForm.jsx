@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { normalizePhone } from '../storage.js';
 import { STAMP_GOAL } from '../data.js';
 
@@ -8,6 +8,16 @@ export default function JoinForm({ regulars, onJoin }) {
   const [form, setForm] = useState({ name: '', phone: '', privacy: false, marketing: false });
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(null);
+  const doneRef = useRef(null);
+  const nameRef = useRef(null);
+  const afterReset = useRef(false);
+
+  // 등록 완료 화면으로 바뀌면 폼이 사라져 포커스가 body로 빠지므로 완료 메시지로 옮긴다.
+  // "다른 분 등록하기"로 돌아오면 이름 칸으로 옮긴다.
+  useEffect(() => {
+    if (done) doneRef.current?.focus();
+    else if (afterReset.current) nameRef.current?.focus();
+  }, [done]);
 
   const set = (key) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
@@ -27,7 +37,11 @@ export default function JoinForm({ regulars, onJoin }) {
     e.preventDefault();
     const next = validate();
     setErrors(next);
-    if (Object.keys(next).length) return;
+    const firstInvalid = Object.keys(next)[0];
+    if (firstInvalid) {
+      document.getElementById(firstInvalid)?.focus();
+      return;
+    }
 
     const regular = {
       id: crypto.randomUUID(),
@@ -59,16 +73,16 @@ export default function JoinForm({ regulars, onJoin }) {
         </div>
 
         {done ? (
-          <div className="join__done" role="status">
+          <div className="join__done" role="status" tabIndex={-1} ref={doneRef}>
             <p className="join__done-title">{done.name}님, 단골이 되신 걸 환영해요!</p>
             <p>스탬프 1개가 적립됐어요. 다음 방문 때 번호를 말씀해 주세요.</p>
-            <button type="button" className="btn btn--ghost" onClick={() => setDone(null)}>다른 분 등록하기</button>
+            <button type="button" className="btn btn--ghost" onClick={() => { afterReset.current = true; setDone(null); }}>다른 분 등록하기</button>
           </div>
         ) : (
           <form className="form" onSubmit={handleSubmit} noValidate>
             <div className="field">
               <label htmlFor="name">이름</label>
-              <input id="name" value={form.name} onChange={set('name')} autoComplete="name"
+              <input id="name" ref={nameRef} value={form.name} onChange={set('name')} autoComplete="name"
                 aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-err' : undefined} />
               {errors.name && <p id="name-err" className="field__error">{errors.name}</p>}
             </div>

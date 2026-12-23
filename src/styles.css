@@ -115,7 +115,7 @@ img { max-width: 100%; }
 .summary dt { color: var(--muted); font-size: 0.9rem; }
 .summary dd { margin: 4px 0 0; font-size: 1.6rem; font-weight: 800; }
 .empty { padding: 40px; text-align: center; background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); }
-.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.table-wrap { position: relative; overflow-x: auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .table { width: 100%; border-collapse: collapse; white-space: nowrap; }
 .table th, .table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
 .table th { font-size: 0.85rem; color: var(--muted); }
@@ -137,3 +137,4 @@ img { max-width: 100%; }
   .hero { padding: 48px 0 56px; }
   .section { padding: 56px 0; }
 }
+.join__done:focus { outline: none; box-shadow: 0 0 0 3px var(--accent); }

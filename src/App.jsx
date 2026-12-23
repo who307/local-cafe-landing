@@ -15,6 +15,12 @@ export default function App() {
     saveRegulars(regulars);
   }, [regulars]);
 
+  // 화면을 바꾸면 이전 화면의 스크롤 위치가 남아 새 화면 제목이 헤더에 가려진다 → 맨 위로
+  const changeView = (next) => {
+    setView(next);
+    window.scrollTo(0, 0);
+  };
+
   const addRegular = (regular) => setRegulars((prev) => [...prev, regular]);
   const updateRegular = (id, patch) =>
     setRegulars((prev) => prev.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -23,7 +29,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">본문 바로가기</a>
-      <Header view={view} onChangeView={setView} />
+      <Header view={view} onChangeView={changeView} />
       <main id="main">
         {view === 'guest' ? (
           <>
