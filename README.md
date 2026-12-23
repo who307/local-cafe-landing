@@ -9,7 +9,7 @@
 
 ## 기술
 
-React 19 + Vite, CSS(라이브러리 없음), localStorage
+React 19 + Vite, CSS(라이브러리 없음), localStorage, Pretendard(페이지 글자 서브셋 + 다이내믹 서브셋)
 
 ## 실행
 
@@ -18,6 +18,19 @@ npm install
 npm run dev
 ```
 
+## 점검
+
+```bash
+npm run build && npm run preview   # http://localhost:4173
+node scripts/check.mjs http://localhost:4173/   # 41개 항목 (Chrome 필요)
+```
+
+문구를 바꾸면 `python scripts/subset-font.py`(fonttools, brotli 필요)로 폰트 서브셋을 다시 만듭니다.
+
 ## AI 사용과 검수
 
 초안은 Claude Code로 만들었고, 확인한 방법·발견한 문제·수정 전후를 [VERIFY.md](./VERIFY.md)에 남겼습니다.
+
+## 라이선스
+
+- 폰트: [Pretendard](https://github.com/orioncactus/pretendard) (SIL Open Font License 1.1, `src/fonts/OFL-Pretendard.txt`). `src/fonts/pretendard-page.woff2`는 이 페이지에 쓰인 글자만 남긴 서브셋입니다.
