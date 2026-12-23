@@ -42,7 +42,7 @@ AI(Claude Code)가 만든 초안을 사람이 어떻게 확인하고 고쳤는�
 | Best Practices | 100 | 100 |
 | SEO | 91 | 100 |
 
-- 초안 측정: 2026-12-23, Claude Code가 Lighthouse CLI 12(모바일, headless)로 `npm run preview` 빌드본을 측정. 브라우저 DevTools 측정은 실패해 CLI로 대신함
+- 초안 측정: 2026-12-23, Claude Code가 Lighthouse CLI 12(모바일, headless)로 `npm run preview` 빌드본을 측정. 브라우저 DevTools 측정은 실패해 CLI로 대신함. 실패 원인: 일반 창(확장 프로그램 켜진 상태)에서 실행 — 시크릿 창에서 재야 함
 - 개발 서버(`npm run dev`)에서 처음 잰 점수 65는 압축 전 코드 기준이라 비교에서 뺌
 - 감점 항목: 색 대비 부족(`.eyebrow` 3.27:1, `.badge` 2.9:1, 기준 4.5:1), robots.txt 없음(서버가 index.html을 돌려줘 38개 오류)
 
@@ -51,4 +51,4 @@ AI(Claude Code)가 만든 초안을 사람이 어떻게 확인하고 고쳤는�
 - 이 체크리스트(1번 표)는 다음 랜딩페이지 작업에도 그대로 씁니다.
 - 색: 장식용 색과 글자용 색을 처음부터 나눠 정하고, 글자색은 4.5:1 이상인지 먼저 계산
 - SPA 배포 전 `public/robots.txt` 확인
-- Lighthouse는 개발 서버가 아니라 빌드본으로 측정
+- Lighthouse는 개발 서버가 아니라 빌드본으로, 브라우저에서는 시크릿 창에서 측정
