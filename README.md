@@ -34,7 +34,6 @@ node scripts/check.mjs http://localhost:4173/   # 41개 항목 (Chrome 필요)
 | 구분 | 도구 | 쓴 곳 |
 |---|---|---|
 | AI 코딩 도구 | **Claude Code** | 초안 작성, 수정, 점검 스크립트 작성 |
-| AI 모델 | **Claude Opus 5.5** (`claude-opus-5-5`) | Claude Code에서 사용한 모델 |
 | 점검 | Playwright 1.66 (`scripts/check.mjs`) | 화면 폭·등록·스탬프·키보드 등 41개 항목 |
 | 측정 | Lighthouse 12.8 (모바일) | 성능·접근성·권장사항·SEO 전후 비교 |
 | 폰트 서브셋 | fonttools 4.69 (`scripts/subset-font.py`) | 페이지 글자만 담은 폰트 생성 |

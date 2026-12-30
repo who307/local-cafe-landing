@@ -5,7 +5,7 @@ AI(Claude Code)가 만든 초안을 사람이 어떻게 확인하고 고쳤는�
 
 ## 0. 초안 범위 (2026-12-23)
 
-- AI 도구: **Claude Code** / 모델: **Claude Opus 5.5** (`claude-opus-5-5`). 초안 작성, 수정, 점검 스크립트 작성에 사용
+- AI 도구: **Claude Code**. 초안 작성, 수정, 점검 스크립트 작성에 사용
 - 점검·측정 도구: Playwright 1.66 + Chrome, Lighthouse 12.8 (모바일), fonttools 4.69
 - 배포: https://local-cafe-landing.vercel.app (Vercel)
 
