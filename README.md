@@ -1,6 +1,6 @@
 # 클리프 부스: 카페 랜딩페이지 + 단골 관리 (개인 샘플)
 
-> 포트폴리오용 **가상 매장**입니다. 실제 매장·서비스, 영화·배급사와 관계없습니다. 2026-12-30에 이름을 "골목온도 커피"에서 바꿨습니다.
+> 포트폴리오용 **가상 매장**입니다. 실제 매장·서비스, 영화·배급사와 관계없습니다.
 
 **배포:** https://local-cafe-landing.vercel.app (Vercel, `main` 푸시 시 자동 배포)
 
@@ -70,7 +70,7 @@ GitHub에 push하면 `.github/workflows/check.yml`이 위 순서대로 실행하
 | 자동 실행 | GitHub Actions, Lighthouse CI 0.18 | push마다 테스트·점검·기준 점수 확인 |
 | 폰트 서브셋 | fonttools 4.69 (`scripts/subset-font.py`) | 페이지 글자만 담은 폰트 생성 |
 
-AI가 만든 초안을 어떻게 확인했고 무엇을 고쳤는지는 [VERIFY.md](./VERIFY.md)에 "찾은 주체"(본인 / AI 점검)를 나눠 남겼습니다.
+AI가 만든 초안을 어떻게 확인했고 무엇을 고쳤는지는 [VERIFY.md](./VERIFY.md)에 "찾은 주체"(본인 / AI 점검)를 나눠 남겼습니다. 원인을 찾은 과정은 [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)에 6건을 골라 정리했습니다.
 
 ## 라이선스
 
