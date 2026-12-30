@@ -2,3 +2,5 @@ node_modules
 dist
 .vercel
 .lh
+.lighthouseci
+.hallmark

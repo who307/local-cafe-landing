@@ -1,16 +1,19 @@
-// 데모용: 단골 정보는 이 브라우저(localStorage)에만 저장된다. 서버로 보내지 않는다.
-const KEY = 'golmok-regulars';
+import { EMPTY } from './shop.js';
 
-export function loadRegulars() {
+// 데모용: 단골 정보는 이 브라우저(localStorage)에만 저장된다. 서버로 보내지 않는다.
+// 실제 매장에서 쓸 때는 loadShop·saveShop을 서버 API 호출로 바꾼다.
+const KEY = 'cliff-booth-v1';
+
+export function loadShop() {
   try {
-    return JSON.parse(localStorage.getItem(KEY)) ?? [];
+    return { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY)) };
   } catch {
-    return [];
+    return EMPTY;
   }
 }
 
-export function saveRegulars(list) {
-  localStorage.setItem(KEY, JSON.stringify(list));
+export function saveShop(shop) {
+  localStorage.setItem(KEY, JSON.stringify(shop));
 }
 
 export function maskPhone(phone) {

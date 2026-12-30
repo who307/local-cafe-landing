@@ -1,0 +1,48 @@
+name: 자동 점검
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: 단위 테스트
+        run: npm test
+
+      - name: 빌드
+        run: npm run build
+
+      - name: 화면 점검 (Playwright)
+        run: |
+          npm run preview &
+          SERVER=$!
+          curl -sf --retry 30 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:4173/
+          STATUS=0
+          npm run check || STATUS=$?
+          kill $SERVER
+          exit $STATUS
+
+      # 화면 점검이 실패해도 점수는 따로 확인한다
+      - name: Lighthouse 기준 점수
+        if: ${{ !cancelled() }}
+        run: npm run lighthouse
+
+      - name: 스크린샷·Lighthouse 보고서 보관
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: check-report
+          path: .lh
+          include-hidden-files: true
+          retention-days: 14
